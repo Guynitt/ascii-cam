@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  /* Dark, neutral, no hue drift — the image is the only colour in the room. */
+  --color-shell: #0a0a0b;
+  --color-panel: #101012;
+  --color-raised: #17171a;
+  --color-void: #08080a;
+  --color-line: #1f1f23;
+  --color-line-strong: #303036;
+  --color-fg: #e7e7ea;
+  --color-muted: #8a8a93;
+  --color-faint: #55555e;
+  --color-limit: #c9873f;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Helvetica, Arial, sans-serif;
+
+  --radius-xs: 2px;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    background-color: var(--color-shell);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-line-strong);
+    color: var(--color-fg);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-line-strong);
+    outline-offset: 1px;
+  }
+}
+
+@utility label {
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+@utility readout {
+  font-size: 11px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-fg);
+}
+
+/* Thin, precise slider. Styled by hand because no UI kit gets this restrained. */
+.fc-slider {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 14px;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+.fc-slider::-webkit-slider-runnable-track {
+  height: 1px;
+  background: var(--color-line-strong);
+}
+
+.fc-slider::-moz-range-track {
+  height: 1px;
+  background: var(--color-line-strong);
+}
+
+.fc-slider::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 3px;
+  height: 11px;
+  margin-top: -5px;
+  border-radius: 0;
+  background: var(--color-fg);
+  border: none;
+}
+
+.fc-slider::-moz-range-thumb {
+  width: 3px;
+  height: 11px;
+  border-radius: 0;
+  background: var(--color-fg);
+  border: none;
+}
+
+.fc-slider:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.fc-slider[data-pressed="true"]::-webkit-slider-thumb {
+  background: var(--color-limit);
+}
+
+.fc-slider[data-pressed="true"]::-moz-range-thumb {
+  background: var(--color-limit);
+}
