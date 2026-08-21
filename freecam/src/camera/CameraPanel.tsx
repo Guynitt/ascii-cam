@@ -1,6 +1,6 @@
 'use client';
 
-import { axisPressure, fitDistance, focalToFov } from '@/camera/cameraMath';
+import { axisPressure, fitDistance, focalToFov, LENS_PRESETS } from '@/camera/cameraMath';
 import type { CameraController } from '@/camera/useCameraState';
 import { Button } from '@/components/ui/Button';
 import { Panel } from '@/components/ui/Panel';
@@ -101,6 +101,28 @@ export function CameraPanel({
       </Panel>
 
       <Panel title="Lens">
+        <div
+          className="mb-4 grid grid-cols-4 gap-px border border-line-strong bg-line-strong"
+          role="group"
+          aria-label="Focal length"
+        >
+          {LENS_PRESETS.map((preset) => {
+            const active = state.focalLength === preset.focalLength;
+            return (
+              <button
+                key={preset.focalLength}
+                type="button"
+                aria-pressed={active}
+                onClick={() => set({ focalLength: preset.focalLength })}
+                className={`h-7 text-[10px] font-medium tracking-[0.06em] transition-colors duration-100 ${
+                  active ? 'bg-fg text-shell' : 'bg-panel text-muted hover:bg-raised hover:text-fg'
+                }`}
+              >
+                {preset.label}
+              </button>
+            );
+          })}
+        </div>
         <div className="flex flex-col gap-2">
           <Readout label="Focal length" value={`${state.focalLength}mm`} />
           <Readout label="Field of view" value={`${focalToFov(state.focalLength, aspect).toFixed(1)}°`} />
@@ -111,20 +133,6 @@ export function CameraPanel({
         </div>
       </Panel>
 
-      <Panel title="Controls">
-        <dl className="flex flex-col gap-2">
-          {[
-            ['Drag', 'Orbit'],
-            ['Shift + drag', 'Pan'],
-            ['Scroll', 'Dolly'],
-          ].map(([keys, action]) => (
-            <div key={keys} className="flex items-baseline justify-between gap-4">
-              <dt className="text-[11px] text-faint">{keys}</dt>
-              <dd className="label">{action}</dd>
-            </div>
-          ))}
-        </dl>
-      </Panel>
     </>
   );
 }

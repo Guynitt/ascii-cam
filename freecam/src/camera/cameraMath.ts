@@ -18,6 +18,15 @@ export const OVERSCAN = 1.5;
 
 export const DEFAULT_FOCAL_LENGTH = 50;
 
+/**
+ * How far the depth map pushes geometry along the original camera's view rays, as a
+ * fraction of that camera's distance from the plane.
+ */
+export const DEPTH_STRENGTH = { min: 0, max: 0.3, default: 0.12 };
+
+/** Subdivisions along the mesh's long edge, including the overscanned skirt. */
+export const MESH_SEGMENTS_LONG_EDGE = 256;
+
 export const LENS_PRESETS: LensPreset[] = [
   { label: '24mm', focalLength: 24 },
   { label: '35mm', focalLength: 35 },

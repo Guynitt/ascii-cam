@@ -6,11 +6,14 @@ import { memo, useRef } from 'react';
 import { useCameraInput } from '@/camera/useCameraInput';
 import type { CameraHandle } from '@/camera/useCameraState';
 import { Scene } from '@/scene/Scene';
+import type { DepthMap } from '@/types/depth';
 import type { SourceImage } from '@/types/scene';
 
 interface ViewportProps {
   image: SourceImage;
   handle: CameraHandle;
+  depth: DepthMap | null;
+  depthStrength: number;
 }
 
 /**
@@ -23,7 +26,12 @@ interface ViewportProps {
  * Memoized on purpose: its props are referentially stable, so the whole WebGL tree
  * stays out of React's render path while the sidebar re-renders on every drag.
  */
-export const Viewport = memo(function Viewport({ image, handle }: ViewportProps) {
+export const Viewport = memo(function Viewport({
+  image,
+  handle,
+  depth,
+  depthStrength,
+}: ViewportProps) {
   const gateRef = useRef<HTMLDivElement>(null);
   const mode = useCameraInput(gateRef, handle, image.aspect);
 
@@ -55,7 +63,12 @@ export const Viewport = memo(function Viewport({ image, handle }: ViewportProps)
           dpr={[1, 2]}
           camera={{ fov: 40, position: [0, 0, 4], near: 0.05, far: 100 }}
         >
-          <Scene image={image} targetRef={handle.targetRef} />
+          <Scene
+            image={image}
+            depth={depth}
+            depthStrength={depthStrength}
+            targetRef={handle.targetRef}
+          />
         </Canvas>
       </div>
     </div>
